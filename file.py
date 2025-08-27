@@ -78,10 +78,10 @@ class Values:
 					if len(info) == 1:
 						find,find2 = line.find("]"),line.find(",")
 						for number in range(line.count("]")):
-							total += eval(line[find+1:find2])
+							total += ast.literal_eval(line[find+1:find2]) if isinstance(line[find+1:find2], str) else 0
 							find = line.find("]",find2)
 							find2 = line.find(",",find)
-					else: total = eval(info[1])
+					else: total = ast.literal_eval(info[1]) if isinstance(info[1], str) else 0
 				elif line.find("[%s]" %(meter)) != -1 and not info:
 					if (tag != None and line.find(tag) != -1) or\
 					(line.find("IVA") == -1 == line.find("Uni") and tag == None):
